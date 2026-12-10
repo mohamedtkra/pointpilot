@@ -15,7 +15,10 @@ const AIRPORT_CODES = AIRPORTS.map((a) => a.code) as [string, ...string[]];
 export const ParsedTripSchema = z.object({
   origin: z.enum(AIRPORT_CODES).nullable(),
   destination: z.enum(AIRPORT_CODES).nullable(),
-  date: z.string().nullable().describe("YYYY-MM-DD; for a month only, use the 15th of that month"),
+  date: z
+    .string()
+    .nullable()
+    .describe("YYYY-MM-DD; for a month only use the 15th, for early/mid/late in a month use the 5th/15th/25th"),
   travelers: z.number().int().min(1).max(9).nullable(),
   cabin: z.enum(["economy", "premium", "business", "first"]).nullable(),
 });
