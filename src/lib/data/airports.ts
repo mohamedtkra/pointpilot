@@ -61,9 +61,39 @@ export const AIRPORTS: Airport[] = [
   { code: "ADD", city: "Addis Ababa", country: "ET", region: "africa", currency: "USD", lat: 8.98, lon: 38.8 },
   { code: "NBO", city: "Nairobi", country: "KE", region: "africa", currency: "USD", lat: -1.32, lon: 36.93 },
   { code: "JNB", city: "Johannesburg", country: "ZA", region: "africa", currency: "USD", lat: -26.14, lon: 28.25 },
+  { code: "OUA", city: "Ouagadougou", country: "BF", region: "africa", currency: "USD", lat: 12.35, lon: -1.51 },
+  { code: "BKO", city: "Bamako", country: "ML", region: "africa", currency: "USD", lat: 12.53, lon: -7.95 },
+  { code: "NIM", city: "Niamey", country: "NE", region: "africa", currency: "USD", lat: 13.48, lon: 2.18 },
+  { code: "CKY", city: "Conakry", country: "GN", region: "africa", currency: "USD", lat: 9.58, lon: -13.61 },
+  { code: "FNA", city: "Freetown", country: "SL", region: "africa", currency: "USD", lat: 8.62, lon: -13.2 },
+  { code: "ROB", city: "Monrovia", country: "LR", region: "africa", currency: "USD", lat: 6.23, lon: -10.36 },
+  { code: "BJL", city: "Banjul", country: "GM", region: "africa", currency: "USD", lat: 13.34, lon: -16.65 },
+  { code: "NKC", city: "Nouakchott", country: "MR", region: "africa", currency: "USD", lat: 18.31, lon: -15.97 },
+  { code: "LFW", city: "Lome", country: "TG", region: "africa", currency: "USD", lat: 6.17, lon: 1.25 },
+  { code: "COO", city: "Cotonou", country: "BJ", region: "africa", currency: "USD", lat: 6.36, lon: 2.38 },
+  { code: "ABV", city: "Abuja", country: "NG", region: "africa", currency: "USD", lat: 9.01, lon: 7.26 },
+  { code: "DLA", city: "Douala", country: "CM", region: "africa", currency: "USD", lat: 4.01, lon: 9.72 },
+  { code: "NSI", city: "Yaounde", country: "CM", region: "africa", currency: "USD", lat: 3.72, lon: 11.55 },
+  { code: "LBV", city: "Libreville", country: "GA", region: "africa", currency: "USD", lat: 0.46, lon: 9.41 },
+  { code: "FIH", city: "Kinshasa", country: "CD", region: "africa", currency: "USD", lat: -4.39, lon: 15.44 },
+  { code: "LAD", city: "Luanda", country: "AO", region: "africa", currency: "USD", lat: -8.86, lon: 13.23 },
+  { code: "KGL", city: "Kigali", country: "RW", region: "africa", currency: "USD", lat: -1.97, lon: 30.14 },
+  { code: "EBB", city: "Entebbe", country: "UG", region: "africa", currency: "USD", lat: 0.04, lon: 32.44 },
+  { code: "DAR", city: "Dar es Salaam", country: "TZ", region: "africa", currency: "USD", lat: -6.88, lon: 39.2 },
+  { code: "ZNZ", city: "Zanzibar", country: "TZ", region: "africa", currency: "USD", lat: -6.22, lon: 39.22 },
+  { code: "LUN", city: "Lusaka", country: "ZM", region: "africa", currency: "USD", lat: -15.33, lon: 28.45 },
+  { code: "MPM", city: "Maputo", country: "MZ", region: "africa", currency: "USD", lat: -25.92, lon: 32.57 },
+  { code: "CPT", city: "Cape Town", country: "ZA", region: "africa", currency: "USD", lat: -33.97, lon: 18.6 },
+  { code: "CAI", city: "Cairo", country: "EG", region: "africa", currency: "USD", lat: 30.12, lon: 31.41 },
+  { code: "ALG", city: "Algiers", country: "DZ", region: "africa", currency: "USD", lat: 36.69, lon: 3.22 },
+  { code: "TUN", city: "Tunis", country: "TN", region: "africa", currency: "USD", lat: 36.85, lon: 10.23 },
+  { code: "RAK", city: "Marrakech", country: "MA", region: "africa", currency: "USD", lat: 31.61, lon: -8.04 },
   // Oceania
   { code: "SYD", city: "Sydney", country: "AU", region: "oceania", currency: "USD", lat: -33.94, lon: 151.18 },
 ];
+
+/** African airports with nonstop service from North America; every other African airport needs a connection. */
+export const AFRICA_GATEWAYS = new Set(["LOS", "ACC", "DSS", "CMN", "ADD", "JNB", "NBO", "CAI", "ALG"]);
 
 const BY_CODE = new Map(AIRPORTS.map((a) => [a.code, a]));
 

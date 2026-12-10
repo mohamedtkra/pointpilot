@@ -1,12 +1,13 @@
 "use client";
 
 import clsx from "clsx";
-import { Clock, CreditCard, ExternalLink, Plane, Sparkles } from "lucide-react";
+import { Clock, CreditCard, ExternalLink, Sparkles } from "lucide-react";
 import { findProgram, programName } from "@/lib/data/programs";
 import { formatAge, formatDay, formatDuration, formatStops } from "@/lib/format";
 import { formatMoney, formatPoints } from "@/lib/money";
 import type { RankedOption } from "@/lib/types";
 import { Badge, Button } from "./ui";
+import { AirlineMarks, ProgramBadge } from "./visuals";
 
 export function OptionCard({
   option,
@@ -15,6 +16,7 @@ export function OptionCard({
   hasBalances,
   onBook,
   cashLink,
+  sampleData,
 }: {
   option: RankedOption;
   currency: string;
@@ -22,6 +24,7 @@ export function OptionCard({
   hasBalances: boolean;
   onBook: () => void;
   cashLink: string;
+  sampleData: boolean;
 }) {
   const award = option.kind === "award";
   const path = option.paths[0];
@@ -32,8 +35,10 @@ export function OptionCard({
     <article
       className={clsx(
         "rounded-2xl border bg-surface p-4 shadow-card sm:p-5",
+        "rise",
         best ? "border-brand/50 ring-1 ring-brand/20" : "border-border",
       )}
+      style={{ animationDelay: `${rank * 60}ms` }}
       aria-label={`Option ${rank + 1}`}
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -42,10 +47,16 @@ export function OptionCard({
             <Sparkles className="size-3" aria-hidden /> Best match
           </Badge>
         )}
-        <Badge tone={award ? "good" : "neutral"}>
-          {award ? <Plane className="size-3" aria-hidden /> : <CreditCard className="size-3" aria-hidden />}
-          {award ? programName(option.programId!) : "Cash fare"}
-        </Badge>
+        {award ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-good-soft py-0.5 pl-0.5 pr-2.5 text-xs font-semibold text-good">
+            <ProgramBadge programId={option.programId!} size={18} />
+            {programName(option.programId!)}
+          </span>
+        ) : (
+          <Badge tone="neutral">
+            <CreditCard className="size-3" aria-hidden /> Cash fare
+          </Badge>
+        )}
         {award && option.cpp !== undefined && (
           <Badge tone={option.cpp >= baseline ? "good" : "warn"}>{option.cpp.toFixed(1)}¢ per point</Badge>
         )}
@@ -67,12 +78,19 @@ export function OptionCard({
           <p className="mt-1 text-sm text-muted">
             Total for {option.travelers} traveler{option.travelers > 1 ? "s" : ""}
             {award ? ", taxes and surcharges included" : ", taxes included"}
+            {option.travelers > 1 &&
+              ` · ${award ? `${formatPoints(option.totalPoints / option.travelers)} pts + ` : ""}${formatMoney(option.totalCash / option.travelers, currency)} each`}
           </p>
-          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
+            <AirlineMarks carriers={option.carriers} logoUrl={option.logoUrl} size={26} />
             <span className="font-medium">{formatDay(option.date)}</span>
             <span className="text-muted">{formatStops(option.stops)}</span>
             {option.durationMinutes > 0 && <span className="text-muted">{formatDuration(option.durationMinutes)}</span>}
             {option.carriers.length > 0 && <span className="text-muted">{option.carriers.join(" + ")}</span>}
+          </p>
+          <p className="mt-2 text-xs text-muted">
+            <span className={clsx("mr-1 inline-block size-1.5 rounded-full align-middle", sampleData ? "bg-warn" : award ? "bg-brand" : "bg-good")} aria-hidden />
+            {sampleData ? "Sample price" : award ? "Cached award price, re-checked before you transfer" : "Live fare at search time"}
           </p>
         </div>
 

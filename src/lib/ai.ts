@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { AIRPORTS } from "@/lib/data/airports";
 import { programName } from "@/lib/data/programs";
+import { takeAiBudget } from "@/lib/guard";
 import { formatMoney, formatPoints } from "@/lib/money";
 import type { Cabin, RankedOption, TripRequest, Verdict } from "@/lib/types";
 
@@ -24,8 +25,23 @@ export const ParsedTripSchema = z.object({
 });
 export type ParsedTrip = z.infer<typeof ParsedTripSchema>;
 
+/** Returns a client only when a key is set and today's AI budget isn't used up. */
 function client(): Anthropic | null {
-  return process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
+  if (!process.env.ANTHROPIC_API_KEY || !takeAiBudget()) return null;
+  return new Anthropic();
+}
+
+/** "Lomé" and "lome" match the same city. */
+function fold(text: string): string {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+// Repeated questions are answered from memory instead of calling the AI again.
+const parseCache = new Map<string, ParsedTrip>();
+function remember(key: string, value: ParsedTrip): ParsedTrip {
+  if (parseCache.size >= 500) parseCache.delete(parseCache.keys().next().value!);
+  parseCache.set(key, value);
+  return value;
 }
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
@@ -37,10 +53,10 @@ function nextDateForMonth(monthIndex: number, today: Date): string {
 
 /** Rule-based fallback so the free-text box works without an API key. */
 export function parseTripHeuristic(text: string, today = new Date()): ParsedTrip {
-  const lower = ` ${text.toLowerCase()} `;
+  const lower = ` ${fold(text)} `;
   const found: { code: string; index: number }[] = [];
   for (const airport of AIRPORTS) {
-    for (const needle of [` ${airport.code.toLowerCase()} `, airport.city.toLowerCase()]) {
+    for (const needle of [` ${airport.code.toLowerCase()} `, fold(airport.city)]) {
       const index = lower.indexOf(needle);
       if (index >= 0) {
         found.push({ code: airport.code, index });
@@ -80,6 +96,9 @@ export function parseTripHeuristic(text: string, today = new Date()): ParsedTrip
 }
 
 export async function parseTrip(text: string, today = new Date()): Promise<ParsedTrip> {
+  const cacheKey = `${today.toISOString().slice(0, 10)}|${fold(text).replace(/\s+/g, " ").trim()}`;
+  const cached = parseCache.get(cacheKey);
+  if (cached) return cached;
   const anthropic = client();
   if (!anthropic) return parseTripHeuristic(text, today);
   try {
@@ -93,7 +112,7 @@ export async function parseTrip(text: string, today = new Date()): Promise<Parse
       messages: [{ role: "user", content: text.slice(0, 500) }],
     });
     if (response.stop_reason === "refusal" || !response.parsed_output) return parseTripHeuristic(text, today);
-    return response.parsed_output;
+    return remember(cacheKey, response.parsed_output);
   } catch (error) {
     console.error("parseTrip failed, using heuristic", error);
     return parseTripHeuristic(text, today);

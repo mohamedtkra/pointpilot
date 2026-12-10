@@ -125,6 +125,7 @@ export function rankOptions({ trip, awards, cash, balances, currency }: RankInpu
     stops: c.stops,
     durationMinutes: c.durationMinutes,
     carriers: c.carriers,
+    logoUrl: c.logoUrl,
     travelers,
     totalCash: toLocal(c.totalUsd * travelers),
     totalPoints: 0,

@@ -17,7 +17,10 @@
 - **One clear verdict.** "Use points" or "pay cash", based on cents-per-point value against a baseline per program, plus which bank points to transfer to which airline program.
 - **Your real balances, no logins.** Enter balances as an exact number or a range. They stay in your browser; PointPilot never asks for bank or airline credentials.
 - **Booking guide with a safety check.** A five-step checklist that re-checks the seat live before you transfer points, because transfers usually can't be undone.
+- **Price calendar.** The cheapest days of your travel month in points or cash, the best week to go, and cheaper dates than the one you picked.
+- **Global destinations, including West and Central Africa.** Ouagadougou, Bamako, Lomé, Douala, Kinshasa and more, with realistic connections.
 - **Describe your trip in plain words.** "2 of us from Toronto to Tokyo in April, business" fills in the form.
+- **Protected against bots and cost spikes.** Same-origin checks, per-IP rate limits, a daily AI budget with rule-based fallbacks, and cached answers.
 - **Price history from day one.** Every price seen is saved as an anonymous snapshot, ready for the "book now or wait" model.
 
 ## How it works

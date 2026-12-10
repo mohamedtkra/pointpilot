@@ -14,7 +14,7 @@ type Offer = {
   id: string;
   total_amount: string;
   total_currency: string;
-  owner?: { name?: string };
+  owner?: { name?: string; logo_symbol_url?: string | null };
   slices?: { duration?: string; segments?: { marketing_carrier?: { name?: string } }[] }[];
 };
 
@@ -38,6 +38,7 @@ export function parseDuffelOffers(offers: Offer[], date: string, cabin: Cabin, t
       stops: Math.max(0, segments.length - 1),
       durationMinutes: isoDurationToMinutes(slice?.duration),
       carriers: [offer.owner?.name ?? segments[0]?.marketing_carrier?.name ?? "Airline"],
+      logoUrl: offer.owner?.logo_symbol_url ?? undefined,
     };
   });
 }

@@ -24,6 +24,7 @@ EPICS = [
     (13, "E13", "Unfinished-booking follow-up"),
     (14, "E14", "Growth and retention"),
     (15, "E15", "Regions and currencies"),
+    (16, "E16", "AI assistant and abuse protection"),
 ]
 
 # (key, epic_issue_id, summary, user story, acceptance criteria, points, release)
@@ -65,6 +66,10 @@ STORIES = [
      ["Shown only when a change saves at least 10% in points or $100", "At most 3 chips",
       "Tapping a chip re-runs the answer", "Each chip sends clarifier_clicked"], 3, "alpha"),
 
+    ("PP-205", 2, "Price calendar with best week and cheaper dates",
+     "As a flexible traveler, I want to see the cheapest days and the best week in my travel month, so that I can shift my dates and save.",
+     ["Month grid with cheapest points and cash per day", "Best 7-day week highlighted with saving vs my date",
+      "Top 3 cheaper dates as one-tap chips", "No AI cost; Duffel cash limited to 7 days per request"], 5, "alpha"),
     ("PP-301", 3, "Top 3 options ranked by all-in cost",
      "As a points collector, I want the top 3 options ranked by real cost, so that I see the best one first.",
      ["Mixes award and cash options", "All-in price: points + taxes + surcharges, or total cash fare",
@@ -279,6 +284,14 @@ STORIES = [
      ["Pause 1 to 3 months", "Short exit survey",
       "Win-back email after 45 days inactive with consent", "Save rate tracked"], 3, "v1"),
 
+    ("PP-1504", 15, "West and Central African destinations",
+     "As a diaspora traveler, I want to search cities like Ouagadougou, Bamako and Lome, so that PointPilot covers my trips home.",
+     ["About 30 more African airports", "Accent-tolerant city search",
+      "Connection-only airports never shown as nonstop", "Partner airlines serving Africa included"], 3, "alpha"),
+    ("PP-1505", 15, "Airline badges and trip visuals",
+     "As a traveler, I want to recognize airlines and compare prices at a glance, so that choosing is quick.",
+     ["Airline code badges in brand colors; licensed logos from Duffel when available",
+      "Route arc with distance", "Points vs cash comparison bars", "Price source label: sample, cached or live"], 3, "alpha"),
     ("PP-1501", 15, "Prices in departure airport currency",
      "As a traveler, I want prices in my departure airport's currency, so that I understand the real cost.",
      ["Currency from the departure airport", "Switcher in the header",
@@ -293,6 +306,16 @@ STORIES = [
      ["Japan, Singapore, South Korea, India and Hong Kong origins",
       "Local programs (ANA, JAL, KrisFlyer, Asia Miles, HDFC and Axis transfers)",
       "Separate consents for South Korea", "GST and JCT collected", "Japanese privacy notice"], 8, "v1"),
+    ("PP-1601", 16, "Abuse and AI cost protection",
+     "As the product team, we want bots and floods blocked, so that AI and data costs can't spike.",
+     ["Same-origin check on all API routes", "Per-IP rate limits per minute and per day",
+      "Daily AI call cap with rule-based fallback", "Answer cache for repeated questions",
+      "Spend limit set in the Anthropic console"], 3, "alpha"),
+    ("PP-1602", 16, "Ask PointPilot assistant (AI agent)",
+     "As a traveler, I want to ask open questions like where 120k Amex points can take two of us in May, so that I find trips I didn't think to search.",
+     ["Agent uses only PointPilot tools: search, calendar, transfer table", "Never books or logs in for the user",
+      "Labelled as AI with sources and data age (EU AI Act transparency)",
+      "Bot check, per-user daily question limit and token budget per conversation"], 8, "beta"),
 ]
 
 PRIORITY = {"validate": "High", "alpha": "High", "beta": "Medium", "v1": "Low"}
@@ -301,7 +324,7 @@ PRIORITY = {"validate": "High", "alpha": "High", "beta": "Medium", "v1": "Low"}
 PROTOTYPE = {
     "PP-103", "PP-104", "PP-201", "PP-202", "PP-203", "PP-301", "PP-302", "PP-304",
     "PP-401", "PP-402", "PP-403", "PP-501", "PP-801", "PP-802", "PP-904", "PP-905",
-    "PP-1001", "PP-1002", "PP-1003", "PP-1501",
+    "PP-1001", "PP-1002", "PP-1003", "PP-1501", "PP-205", "PP-1504", "PP-1505", "PP-1601",
 }
 
 

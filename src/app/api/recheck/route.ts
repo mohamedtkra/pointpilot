@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { guard } from "@/lib/guard";
 import { z } from "zod";
 import { getProviders } from "@/lib/providers";
 
@@ -19,6 +20,8 @@ const Body = z.object({
 
 /** Live re-check of one award seat before the user transfers points (they can't be moved back). */
 export async function POST(request: Request) {
+  const blocked = guard(request, "recheck");
+  if (blocked) return blocked;
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   const { award, origin, destination, travelers } = parsed.data;

@@ -1,4 +1,4 @@
-import { distanceMiles, findAirport } from "@/lib/data/airports";
+import { AFRICA_GATEWAYS, distanceMiles, findAirport } from "@/lib/data/airports";
 import { PROGRAM_CARRIERS } from "@/lib/data/programs";
 import type { AwardResult, Cabin, CashResult, Region } from "@/lib/types";
 import { datesInWindow, type AwardProvider, type CashProvider, type SearchWindow } from "./types";
@@ -41,7 +41,7 @@ const CASH_CARRIERS: Record<Region, string[]> = {
   europe: ["Delta", "United", "American", "Air France", "British Airways", "Lufthansa", "KLM"],
   asia: ["United", "Delta", "ANA", "Japan Airlines", "Korean Air", "Air Canada"],
   middle_east: ["Emirates", "Qatar Airways", "Etihad", "Turkish Airlines"],
-  africa: ["Delta", "United", "Ethiopian", "Air France", "Royal Air Maroc"],
+  africa: ["Air France", "Brussels Airlines", "Turkish Airlines", "Royal Air Maroc", "Ethiopian", "Delta"],
   latin_america: ["American", "United", "Delta", "Copa", "Avianca"],
   oceania: ["United", "Qantas", "Air New Zealand", "Delta"],
 };
@@ -82,7 +82,9 @@ function routeInfo(window: SearchWindow) {
   const miles = distanceMiles(origin, destination);
   const region: Region =
     destination.region === "north_america" && origin.country === destination.country ? "north_america" : destination.region;
-  return { miles, region };
+  // Smaller African airports have no nonstop flights from North America.
+  const connectionOnly = destination.region === "africa" && !AFRICA_GATEWAYS.has(destination.code);
+  return { miles, region, connectionOnly };
 }
 
 function duration(miles: number, stops: number): number {
@@ -106,7 +108,7 @@ export const sampleAwardProvider: AwardProvider = {
         if (seatsLeft < window.travelers) continue;
 
         const carriers = PROGRAM_CARRIERS[programId][route.region] ?? [];
-        const mustConnect = ALWAYS_CONNECTS[programId]?.includes(route.region) ?? false;
+        const mustConnect = route.connectionOnly || (ALWAYS_CONNECTS[programId]?.includes(route.region) ?? false);
         const stops = route.miles < 900 ? 0 : !mustConnect && rand(`${key}-stops`) < 0.45 ? 0 : 1;
         const jitter = 0.9 + rand(`${key}-price`) * 0.3;
         const points = roundPoints(
@@ -151,8 +153,9 @@ export const sampleCashProvider: CashProvider = {
     for (const date of datesInWindow(window.startDate, window.endDate)) {
       for (let n = 0; n < 3; n++) {
         const key = `${window.origin}-${window.destination}-${date}-${window.cabin}-cash-${n}`;
-        const stops = route.miles < 900 ? 0 : n === 0 ? 0 : 1;
-        const base = 80 + route.miles * 0.085;
+        const stops = route.miles < 900 ? 0 : n === 0 && !route.connectionOnly ? 0 : 1;
+        // Thin routes (connection-only airports) cost more than gateway routes.
+        const base = (100 + route.miles * 0.1) * (route.connectionOnly ? 1.45 : 1);
         const jitter = 0.8 + rand(`${key}-price`) * 0.5 - (stops ? 0.08 : 0);
         const carrier = carriers[Math.floor(rand(`${key}-carrier`) * carriers.length)] ?? "Partner airline";
         results.push({

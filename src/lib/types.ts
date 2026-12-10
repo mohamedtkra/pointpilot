@@ -76,6 +76,8 @@ export interface CashResult {
   stops: number;
   durationMinutes: number;
   carriers: string[];
+  /** Licensed airline logo from the data provider, when available */
+  logoUrl?: string;
 }
 
 export interface TransferPath {
@@ -96,6 +98,7 @@ export interface RankedOption {
   stops: number;
   durationMinutes: number;
   carriers: string[];
+  logoUrl?: string;
   travelers: number;
   /** Totals for all travelers, in the display currency */
   totalCash: number;

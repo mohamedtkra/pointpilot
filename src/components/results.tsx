@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { airportLabel } from "@/lib/data/airports";
+import { findProgram } from "@/lib/data/programs";
 import { balanceEstimate } from "@/lib/engine/rank";
 import { formatDay } from "@/lib/format";
 import { RATES_NOTE } from "@/lib/money";
@@ -15,8 +16,10 @@ import type { Answer, RankedOption } from "@/lib/types";
 import { useWallet } from "@/lib/wallet";
 import { BookingGuide } from "./booking-guide";
 import { OptionCard } from "./option-card";
+import { PriceCalendar } from "./price-calendar";
 import { TripSearch } from "./trip-search";
 import { Badge, ButtonLink, Card } from "./ui";
+import { RouteArc, ValueCompare } from "./visuals";
 
 type State = { status: "loading" } | { status: "error"; message: string } | { status: "done"; answer: Answer };
 
@@ -84,6 +87,10 @@ export function Results() {
   const options = answer?.options ?? [];
   const visible = showAll ? options : options.slice(0, 3);
   const cheapestCash = options.filter((o) => o.kind === "cash").sort((a, b) => a.totalCash - b.totalCash)[0]?.totalCash;
+  const compareAward = options.find((o) => o.kind === "award" && (balances.length === 0 || o.affordable));
+  const comparePointValue = compareAward
+    ? (findProgram(compareAward.paths[0]?.fromProgramId ?? compareAward.programId!)?.baselineCpp ?? 1.3) / 100
+    : 0;
   const cashLink = `https://www.google.com/travel/flights?q=${encodeURIComponent(
     `Flights from ${trip.origin} to ${trip.destination} on ${trip.date} ${trip.cabin} ${trip.travelers} adults one way`,
   )}`;
@@ -108,6 +115,10 @@ export function Results() {
           <Pencil className="size-4" aria-hidden /> {editing ? "Close" : "Edit search"}
         </button>
       </div>
+
+      <Card className="mt-4 px-4 py-3 sm:px-6">
+        <RouteArc origin={trip.origin} destination={trip.destination} />
+      </Card>
 
       {editing && (
         <div className="mt-4">
@@ -138,7 +149,7 @@ export function Results() {
 
             <Card
               className={clsx(
-                "p-5 sm:p-6",
+                "rise p-5 sm:p-6",
                 answer.verdict.kind === "use_points" ? "border-good/40" : answer.verdict.kind === "no_award" ? "border-warn/40" : "",
               )}
             >
@@ -157,6 +168,16 @@ export function Results() {
                   <p className="mt-2 text-pretty text-muted">{answer.explanation}</p>
                 </div>
               </div>
+              {compareAward && cheapestCash !== undefined && (
+                <ValueCompare
+                  cash={cheapestCash}
+                  awardTaxes={compareAward.totalCash}
+                  awardPoints={compareAward.totalPoints}
+                  pointValue={comparePointValue}
+                  programId={compareAward.programId!}
+                  currency={answer.currency}
+                />
+              )}
               {balances.length === 0 && (
                 <div className="mt-4 flex flex-col gap-3 rounded-xl bg-brand-soft p-3 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm">Add your points to see which options you can already afford.</p>
@@ -185,6 +206,7 @@ export function Results() {
                       rank={i}
                       hasBalances={balances.length > 0}
                       cashLink={cashLink}
+                      sampleData={answer.sampleData}
                       onBook={() => {
                         setGuide(option);
                         track("guide_started", { program: option.programId ?? null, rank: i + 1, affordable: option.affordable });
@@ -203,6 +225,7 @@ export function Results() {
                 </p>
               </>
             )}
+            <PriceCalendar trip={trip} />
           </>
         )}
       </div>

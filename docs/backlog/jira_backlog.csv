@@ -14,6 +14,7 @@ Issue ID,Parent ID,Issue Type,Summary,Description,Priority,Story Points,Labels,L
 13,,Epic,E13 Unfinished-booking follow-up,See the PointPilot MVP backlog doc for stories and BDD scenarios.,High,,pointpilot,mvp,
 14,,Epic,E14 Growth and retention,See the PointPilot MVP backlog doc for stories and BDD scenarios.,High,,pointpilot,mvp,
 15,,Epic,E15 Regions and currencies,See the PointPilot MVP backlog doc for stories and BDD scenarios.,High,,pointpilot,mvp,
+16,,Epic,E16 AI assistant and abuse protection,See the PointPilot MVP backlog doc for stories and BDD scenarios.,High,,pointpilot,mvp,
 100,1,Story,PP-101 Sign up with email or Google,"As a traveler, I want to sign up with email or Google, so that my trips and balances are saved.
 
 Acceptance criteria:
@@ -69,7 +70,14 @@ Acceptance criteria:
 # At most 3 chips
 # Tapping a chip re-runs the answer
 # Each chip sends clarifier_clicked",High,3,pointpilot,release-alpha,
-108,3,Story,PP-301 Top 3 options ranked by all-in cost,"As a points collector, I want the top 3 options ranked by real cost, so that I see the best one first.
+108,2,Story,PP-205 Price calendar with best week and cheaper dates,"As a flexible traveler, I want to see the cheapest days and the best week in my travel month, so that I can shift my dates and save.
+
+Acceptance criteria:
+# Month grid with cheapest points and cash per day
+# Best 7-day week highlighted with saving vs my date
+# Top 3 cheaper dates as one-tap chips
+# No AI cost; Duffel cash limited to 7 days per request",High,5,pointpilot,release-alpha,prototype
+109,3,Story,PP-301 Top 3 options ranked by all-in cost,"As a points collector, I want the top 3 options ranked by real cost, so that I see the best one first.
 
 Acceptance criteria:
 # Mixes award and cash options
@@ -77,58 +85,58 @@ Acceptance criteria:
 # Ranked by the user's priority
 # p95 under 20 seconds
 # Prices in the departure airport's currency",High,8,pointpilot,release-alpha,prototype
-109,3,Story,PP-302 Points or cash verdict with cents per point,"As a traveler, I want a clear use points or pay cash verdict with cents-per-point value, so that I know if my points are well spent.
+110,3,Story,PP-302 Points or cash verdict with cents per point,"As a traveler, I want a clear use points or pay cash verdict with cents-per-point value, so that I know if my points are well spent.
 
 Acceptance criteria:
 # Cents per point = (cash price - award taxes) / points x 100
 # Use points when value is at least the program baseline, otherwise pay cash
 # One plain reason",High,3,pointpilot,release-alpha,prototype
-110,3,Story,PP-303 Mixed points and cash per traveler,"As a family planner, I want a mix of points and cash per traveler, so that a big trip costs less in total.
+111,3,Story,PP-303 Mixed points and cash per traveler,"As a family planner, I want a mix of points and cash per traveler, so that a big trip costs less in total.
 
 Acceptance criteria:
 # Offered for 2+ travelers when balances can't cover everyone
 # Shows which travelers use points and which pay cash
 # Total saving shown",High,5,pointpilot,release-alpha,
-111,3,Story,PP-304 Data freshness and no-results fallback,"As a traveler, I want to see how fresh the data is and what to do when nothing is found, so that I'm never misled.
+112,3,Story,PP-304 Data freshness and no-results fallback,"As a traveler, I want to see how fresh the data is and what to do when nothing is found, so that I'm never misled.
 
 Acceptance criteria:
 # Checked X minutes ago on each award
 # No awards: show best cash fare, suggest flexible dates, offer to watch",High,2,pointpilot,release-alpha,prototype
-112,4,Story,PP-401 Step-by-step booking checklist,"As a traveler, I want a step-by-step booking checklist, so that I can book without mistakes.
+113,4,Story,PP-401 Step-by-step booking checklist,"As a traveler, I want a step-by-step booking checklist, so that I can book without mistakes.
 
 Acceptance criteria:
 # Steps: program account, check seat, transfer (ratio and time), book, save confirmation
 # One step at a time
 # Links open the program site
 # Progress saved",High,5,pointpilot,release-alpha,prototype
-113,4,Story,PP-402 Transfer safety re-check,"As a traveler, I want the seat re-checked before I transfer points, so that I don't move points for a seat that's gone.
+114,4,Story,PP-402 Transfer safety re-check,"As a traveler, I want the seat re-checked before I transfer points, so that I don't move points for a seat that's gone.
 
 Acceptance criteria:
 # Live re-check when the transfer step opens
 # Seat gone: transfer step blocked with alternatives
 # Irreversible-transfer warning always shown
 # safety_check_failed logged",High,3,pointpilot,release-alpha,prototype
-114,4,Story,PP-403 Mark a trip as booked,"As a traveler, I want to mark a trip as booked, so that I can track my savings.
+115,4,Story,PP-403 Mark a trip as booked,"As a traveler, I want to mark a trip as booked, so that I can track my savings.
 
 Acceptance criteria:
 # I booked this button on the last step
 # Optional confirmation code stored only as a hash
 # Savings vs cash shown
 # trip_booked sent",High,2,pointpilot,release-alpha,prototype
-115,4,Story,PP-404 48-hour booking follow-up email,"As the product team, we want a follow-up email 48 hours after a guide starts, so that we capture bookings users forgot to mark.
+116,4,Story,PP-404 48-hour booking follow-up email,"As the product team, we want a follow-up email 48 hours after a guide starts, so that we capture bookings users forgot to mark.
 
 Acceptance criteria:
 # Only if guide started and not marked booked
 # One-click yes or no
 # Sent once per trip
 # Respects email preferences",High,3,pointpilot,release-alpha,
-116,5,Story,PP-501 Save price snapshots,"As the product team, we want every price we see saved as a snapshot, so that we can learn price patterns.
+117,5,Story,PP-501 Save price snapshots,"As the product team, we want every price we see saved as a snapshot, so that we can learn price patterns.
 
 Acceptance criteria:
 # Snapshot per search and re-check: route, date, cabin, program, points, taxes, cash fare, seats, timestamp
 # No user identity in snapshots
 # Retention 24 months",Medium,3,pointpilot,release-beta,prototype
-117,5,Story,PP-502 Statistical book now or wait verdict,"As a traveler, I want a book now, wait or no clear signal verdict with a reason, so that I book at the right time.
+118,5,Story,PP-502 Statistical book now or wait verdict,"As a traveler, I want a book now, wait or no clear signal verdict with a reason, so that I book at the right time.
 
 Acceptance criteria:
 # No clear signal under 30 days of history
@@ -136,116 +144,116 @@ Acceptance criteria:
 # Wait only with confidence of 70% or more
 # Not a guarantee note
 # price_verdict_shown sent with model_version",Medium,5,pointpilot,release-beta,
-118,5,Story,PP-503 ML price-drop model,"As a traveler, I want timing advice that learns from data, so that wait is right more often.
+119,5,Story,PP-503 ML price-drop model,"As a traveler, I want timing advice that learns from data, so that wait is right more often.
 
 Acceptance criteria:
 # Gradient-boosted model predicts a 10%+ drop before departure
 # Backtest precision on wait of 70% or more
 # Served behind a feature flag
 # Nightly price_verdict_resolved job",Low,8,pointpilot,release-v1,
-119,6,Story,PP-601 Save a trip to the watchlist,"As a traveler, I want to save a trip to my watchlist, so that I don't have to search again.
+120,6,Story,PP-601 Save a trip to the watchlist,"As a traveler, I want to save a trip to my watchlist, so that I don't have to search again.
 
 Acceptance criteria:
 # Watch this trip on every answer
 # Free 1 trip, Plus 10 trips
 # Watchlist page with latest price
 # Remove any time",Medium,2,pointpilot,release-beta,
-120,6,Story,PP-602 Scheduled re-check worker,"As the product team, we want watched trips re-checked on a schedule, so that alerts are timely.
+121,6,Story,PP-602 Scheduled re-check worker,"As the product team, we want watched trips re-checked on a schedule, so that alerts are timely.
 
 Acceptance criteria:
 # Free every 24 hours, Plus every 6 hours
 # Retries with backoff
 # Each check writes a snapshot
 # Stops after departure date",Medium,5,pointpilot,release-beta,
-121,6,Story,PP-603 Deal alert email,"As a traveler, I want an email when my target is met, so that I can book before the deal disappears.
+122,6,Story,PP-603 Deal alert email,"As a traveler, I want an email when my target is met, so that I can book before the deal disappears.
 
 Acceptance criteria:
 # Trigger on seats opening or price below target (default 10% below)
 # Email shows all-in price, verdict and link
 # Max 1 alert per trip per day
 # alert_sent and alert_clicked tracked",Medium,3,pointpilot,release-beta,
-122,7,Story,PP-701 Founding member checkout,"As an early supporter, I want to buy a founding membership on the landing page, so that I get a lower price and early access.
+123,7,Story,PP-701 Founding member checkout,"As an early supporter, I want to buy a founding membership on the landing page, so that I get a lower price and early access.
 
 Acceptance criteria:
 # Stripe Checkout: $39 first year or $129 lifetime
 # Capped at 500 with live counter
 # Refund policy shown before paying
 # checkout_completed from Stripe webhook",High,3,pointpilot,release-validate,
-123,7,Story,PP-702 Plus subscription,"As a traveler, I want to subscribe to Plus for $6.99/month or $59/year, so that I get unlimited searches and alerts.
+124,7,Story,PP-702 Plus subscription,"As a traveler, I want to subscribe to Plus for $6.99/month or $59/year, so that I get unlimited searches and alerts.
 
 Acceptance criteria:
 # Stripe subscription in USD or CAD
 # Plan active right after payment
 # Receipt email
 # Plan stored on profile",Medium,3,pointpilot,release-beta,
-124,7,Story,PP-703 Free limits and upgrade prompt,"As a free user, I want to know my limits and how to upgrade, so that I'm never surprised.
+125,7,Story,PP-703 Free limits and upgrade prompt,"As a free user, I want to know my limits and how to upgrade, so that I'm never surprised.
 
 Acceptance criteria:
 # 3 searches a month and 1 watched trip
 # Counter shown
 # Upgrade prompt with price at the limit
 # Monthly reset",Medium,3,pointpilot,release-beta,
-125,7,Story,PP-704 Renewal terms and online cancellation,"As a subscriber, I want clear renewal terms and online cancellation, so that I stay in control.
+126,7,Story,PP-704 Renewal terms and online cancellation,"As a subscriber, I want clear renewal terms and online cancellation, so that I stay in control.
 
 Acceptance criteria:
 # Renewal terms next to the pay button
 # Unchecked consent box
 # Cancel online in 2 clicks
 # Reminder 7 days before yearly renewal",Medium,2,pointpilot,release-beta,
-126,7,Story,PP-705 Refund policy,"As a subscriber, I want a clear refund policy, so that I know what happens if I cancel.
+127,7,Story,PP-705 Refund policy,"As a subscriber, I want a clear refund policy, so that I know what happens if I cancel.
 
 Acceptance criteria:
 # Full refund on request within 30 days of any payment
 # No refund after 30 days; cancelling stops the next renewal
 # Policy shown at checkout, in the receipt and in settings
 # Local laws giving more rights override the policy",Medium,2,pointpilot,release-beta,
-127,8,Story,PP-801 Tracking plan enforced in code,"As the product team, we want one tracking plan enforced in code, so that event names never drift.
+128,8,Story,PP-801 Tracking plan enforced in code,"As the product team, we want one tracking plan enforced in code, so that event names never drift.
 
 Acceptance criteria:
 # events.yaml with events, properties and owners
 # Typed track() wrapper
 # CI fails on unknown event or missing property",High,3,pointpilot,release-alpha,prototype
-128,8,Story,PP-802 Browser and server events joined to one user,"As the product team, we want browser and server events joined to one user, so that funnels are accurate.
+129,8,Story,PP-802 Browser and server events joined to one user,"As the product team, we want browser and server events joined to one user, so that funnels are accurate.
 
 Acceptance criteria:
 # posthog-js behind a Vercel rewrite
 # posthog-python in the API
 # identify at sign-up merges anonymous history
 # Replay masks inputs; no PII in events",High,3,pointpilot,release-alpha,prototype
-129,8,Story,"PP-803 North star, funnel and guardrail dashboards","As the product team, we want dashboards for the north star, funnel and guardrails, so that we can review weekly.
+130,8,Story,"PP-803 North star, funnel and guardrail dashboards","As the product team, we want dashboards for the north star, funnel and guardrails, so that we can review weekly.
 
 Acceptance criteria:
 # Trips booked per week
 # Sign-up to first answer funnel
 # Weekly retention and revenue
 # Guardrails with breach alerts",High,3,pointpilot,release-alpha,
-130,8,Story,PP-804 Cost per search logging,"As the product team, we want the cost of every search logged, so that we know whether $59 a year is profitable.
+131,8,Story,PP-804 Cost per search logging,"As the product team, we want the cost of every search logged, so that we know whether $59 a year is profitable.
 
 Acceptance criteria:
 # Tokens, model and data-API calls per search
 # USD cost on answer_viewed
 # Daily cost per active user on dashboard",High,2,pointpilot,release-alpha,
-131,9,Story,PP-901 Commission disclosure labels,"As a traveler, I want to know when a link earns PointPilot money, so that I can trust the advice.
+132,9,Story,PP-901 Commission disclosure labels,"As a traveler, I want to know when a link earns PointPilot money, so that I can trust the advice.
 
 Acceptance criteria:
 # Label next to every paid link, visible without scrolling
 # How we earn page
 # Test proves sponsorship never changes ranking",High,2,pointpilot,release-alpha,
-132,9,Story,PP-902 Export or delete my data,"As a traveler, I want to download or delete my data, so that I control my privacy.
+133,9,Story,PP-902 Export or delete my data,"As a traveler, I want to download or delete my data, so that I control my privacy.
 
 Acceptance criteria:
 # Export JSON and delete account in settings
 # Deletion within 30 days, including analytics
 # Privacy policy covers CCPA, PIPEDA and Quebec Law 25
 # Privacy contact listed",High,3,pointpilot,release-alpha,
-133,9,Story,PP-903 Email preferences and consent,"As a traveler, I want to choose which emails I get, so that I only receive what I asked for.
+134,9,Story,PP-903 Email preferences and consent,"As a traveler, I want to choose which emails I get, so that I only receive what I asked for.
 
 Acceptance criteria:
 # Marketing opt-in unchecked by default (CASL)
 # Alerts and follow-ups are separate settings
 # Unsubscribe link and postal address (CAN-SPAM)
 # Consent time and source stored",High,2,pointpilot,release-alpha,
-134,9,Story,PP-904 Region-aware tracking consent,"As a visitor, I want to choose whether I'm tracked, so that my privacy choices are respected.
+135,9,Story,PP-904 Region-aware tracking consent,"As a visitor, I want to choose whether I'm tracked, so that my privacy choices are respected.
 
 Acceptance criteria:
 # EU, UK, Quebec and Asia: opt-in banner with equal Accept and Reject
@@ -253,34 +261,34 @@ Acceptance criteria:
 # PostHog opted out with memory-only storage until Accept
 # Global Privacy Control honored
 # Choice, date and banner version stored",High,5,pointpilot,release-alpha,prototype
-135,9,Story,PP-905 How we rank page and AI disclosure,"As a traveler, I want to know how results are ranked and that an AI writes them, so that I can trust the answer.
+136,9,Story,PP-905 How we rank page and AI disclosure,"As a traveler, I want to know how results are ranked and that an AI writes them, so that I can trust the answer.
 
 Acceptance criteria:
 # How we rank page with main ranking factors
 # No paid placement
 # AI agent label on answers
 # Predictions marked as estimates",Medium,2,pointpilot,release-beta,prototype
-136,10,Story,PP-1001 Award provider interface and seats.aero adapter,"As the product team, we want award search behind one provider interface with a seats.aero adapter, so that we can add AwardFares later.
+137,10,Story,PP-1001 Award provider interface and seats.aero adapter,"As the product team, we want award search behind one provider interface with a seats.aero adapter, so that we can add AwardFares later.
 
 Acceptance criteria:
 # AwardProvider interface returns normalized awards with data age
 # seats.aero adapter with rate limits and 15-minute cache
 # Contract tests with recorded responses
 # Second adapter needs no agent changes",High,8,pointpilot,release-alpha,prototype
-137,10,Story,PP-1002 Cash fares from Duffel with fallback,"As the product team, we want cash fares from Duffel with a fallback, so that the comparison always works.
+138,10,Story,PP-1002 Cash fares from Duffel with fallback,"As the product team, we want cash fares from Duffel with a fallback, so that the comparison always works.
 
 Acceptance criteria:
 # CashProvider interface
 # Duffel adapter returns total fare with taxes
 # Over 8 seconds or error: Google Flights deep link
 # search_failed logged with provider",High,5,pointpilot,release-alpha,prototype
-138,10,Story,PP-1003 Transfer-partner table,"As the product team, we want a maintained transfer-partner table, so that transfer advice is correct.
+139,10,Story,PP-1003 Transfer-partner table,"As the product team, we want a maintained transfer-partner table, so that transfer advice is correct.
 
 Acceptance criteria:
 # Bank to airline program, ratio, transfer time, country, bonus with end date
 # Admin edit page with change log
 # Weekly review reminder",High,3,pointpilot,release-alpha,prototype
-139,11,Story,PP-1101 Passkey sign-in,"As a traveler, I want to sign in with a passkey, so that signing in is fast and can't be phished.
+140,11,Story,PP-1101 Passkey sign-in,"As a traveler, I want to sign in with a passkey, so that signing in is fast and can't be phished.
 
 Acceptance criteria:
 # Passkey offered after the first answer
@@ -288,20 +296,20 @@ Acceptance criteria:
 # Face ID, fingerprint or PIN
 # Google, Apple and email code still work
 # Built on Clerk",High,5,pointpilot,release-alpha,
-140,11,Story,PP-1102 Account recovery with email code,"As a traveler who can't sign in, I want to recover my account with an email code, so that I get back in within minutes.
+141,11,Story,PP-1102 Account recovery with email code,"As a traveler who can't sign in, I want to recover my account with an email code, so that I get back in within minutes.
 
 Acceptance criteria:
 # 6-digit code valid 10 minutes, 5 attempts
 # Same screen whether or not the account exists
 # Prompt to add a passkey after recovery
 # New sign-in method notice with a This wasn't me link that revokes it",High,5,pointpilot,release-alpha,
-141,11,Story,PP-1103 Confirm identity for sensitive actions,"As a traveler, I want sensitive actions to ask me to confirm it's me, so that nobody else can take over my account.
+142,11,Story,PP-1103 Confirm identity for sensitive actions,"As a traveler, I want sensitive actions to ask me to confirm it's me, so that nobody else can take over my account.
 
 Acceptance criteria:
 # Re-check before email change, account deletion or plan cancel
 # Email change waits 72 hours and notifies the old address
 # Sign out of all devices",High,2,pointpilot,release-alpha,
-142,11,Story,PP-1104 Protect sign-in and recovery from attacks,"As the product team, we want sign-in and recovery protected from attacks, so that accounts stay safe.
+143,11,Story,PP-1104 Protect sign-in and recovery from attacks,"As the product team, we want sign-in and recovery protected from attacks, so that accounts stay safe.
 
 Acceptance criteria:
 # Rate limits per IP and per account
@@ -309,12 +317,12 @@ Acceptance criteria:
 # Security audit log
 # New-device email
 # OWASP ASVS Level 1 before beta",High,3,pointpilot,release-alpha,
-143,11,Story,PP-1105 Sign-in and recovery metrics,"As the product team, we want sign-in and recovery metrics, so that we can see and fix access problems.
+144,11,Story,PP-1105 Sign-in and recovery metrics,"As the product team, we want sign-in and recovery metrics, so that we can see and fix access problems.
 
 Acceptance criteria:
 # Auth, passkey and recovery events tracked
 # Targets: sign-in success 98%, passkey adoption 40%, recovery success 90%, median recovery under 3 minutes",High,2,pointpilot,release-alpha,
-144,12,Story,PP-1201 Explore cheapest cash destinations,"As a flexible traveler, I want a map of the cheapest cash destinations from my airport, so that I can pick a trip by price.
+145,12,Story,PP-1201 Explore cheapest cash destinations,"As a flexible traveler, I want a map of the cheapest cash destinations from my airport, so that I can pick a trip by price.
 
 Acceptance criteria:
 # Map and list views
@@ -322,26 +330,26 @@ Acceptance criteria:
 # Best month shown
 # Built from cached snapshots
 # Click opens a trip answer",Medium,8,pointpilot,release-beta,
-145,12,Story,PP-1202 Explore cheapest points destinations,"As a points collector, I want the cheapest destinations in points I can afford, so that I find trips my balances already cover.
+146,12,Story,PP-1202 Explore cheapest points destinations,"As a points collector, I want the cheapest destinations in points I can afford, so that I find trips my balances already cover.
 
 Acceptance criteria:
 # Ranked by points + taxes with the user's programs and transfer partners
 # You can afford this badge
 # Cabin filter",Medium,8,pointpilot,release-beta,
-146,12,Story,PP-1203 Explore filters,"As a traveler, I want to filter Explore by month, trip length and region, so that results fit my plans.
+147,12,Story,PP-1203 Explore filters,"As a traveler, I want to filter Explore by month, trip length and region, so that results fit my plans.
 
 Acceptance criteria:
 # Month, season or next 6 months
 # 3 to 21 nights
 # Continent, country or under 8 hours
 # Filters kept in the URL",Medium,3,pointpilot,release-beta,
-147,13,Story,PP-1301 Resume an unfinished booking,"As a traveler, I want to pick up where I left off, so that I don't restart my booking.
+148,13,Story,PP-1301 Resume an unfinished booking,"As a traveler, I want to pick up where I left off, so that I don't restart my booking.
 
 Acceptance criteria:
 # Unfinished after 10 minutes without progress or tab close
 # Continue banner on next visit
 # Progress kept 7 days",Medium,3,pointpilot,release-beta,
-148,13,Story,PP-1302 Reminder with a fresh seat check,"As a traveler who allowed reminders, I want a reminder with a fresh seat check, so that I can finish while the seat is there.
+149,13,Story,PP-1302 Reminder with a fresh seat check,"As a traveler who allowed reminders, I want a reminder with a fresh seat check, so that I can finish while the seat is there.
 
 Acceptance criteria:
 # Email or web push after 1 hour and 24 hours, max 2
@@ -349,14 +357,14 @@ Acceptance criteria:
 # Seat gone: alternatives and watch option
 # Opt-in consent for EU, UK, Canada and Asia
 # No countdowns or invented scarcity",Medium,5,pointpilot,release-beta,
-149,13,Story,PP-1303 Reminder holdout and metrics,"As the product team, we want to measure the real lift from reminders, so that we know they work.
+150,13,Story,PP-1303 Reminder holdout and metrics,"As the product team, we want to measure the real lift from reminders, so that we know they work.
 
 Acceptance criteria:
 # 10% random holdout
 # Abandon, reminder and completion events
 # Completion rate comparison dashboard
 # Alert if unsubscribe rate above 0.5%",Medium,2,pointpilot,release-beta,
-150,14,Story,PP-1401 Referral program,"As a happy user, I want to invite friends and both get a free month, so that sharing is worth it.
+151,14,Story,PP-1401 Referral program,"As a happy user, I want to invite friends and both get a free month, so that sharing is worth it.
 
 Acceptance criteria:
 # Personal link
@@ -364,40 +372,54 @@ Acceptance criteria:
 # Capped at 12 free months
 # Fraud check on card or device
 # Referral events tracked",Medium,5,pointpilot,release-beta,
-151,14,Story,PP-1402 Weekly personal deals digest,"As a traveler, I want a weekly email of deals my points can buy, so that I discover trips without searching.
+152,14,Story,PP-1402 Weekly personal deals digest,"As a traveler, I want a weekly email of deals my points can buy, so that I discover trips without searching.
 
 Acceptance criteria:
 # Top 5 Explore deals my balances cover
 # Opt-in only
 # User picks the send day
 # Click rate tracked",Medium,5,pointpilot,release-beta,
-152,14,Story,PP-1403 SEO route pages,"As a searcher on Google, I want a page for my route with points options, so that I find PointPilot when I research.
+153,14,Story,PP-1403 SEO route pages,"As a searcher on Google, I want a page for my route with points options, so that I find PointPilot when I research.
 
 Acceptance criteria:
 # Auto-generated route pages
 # Best programs and recent price ranges
 # Sign-up call to action and sitemap
 # Only routes with 30+ days of data",Medium,5,pointpilot,release-beta,
-153,14,Story,PP-1404 Savings tracker and expiry reminders,"As a traveler, I want to see my total savings and get points expiry reminders, so that I keep getting value.
+154,14,Story,PP-1404 Savings tracker and expiry reminders,"As a traveler, I want to see my total savings and get points expiry reminders, so that I keep getting value.
 
 Acceptance criteria:
 # Savings total and shareable year-end recap
 # User-set expiry dates with reminders at 60 and 14 days",Low,3,pointpilot,release-v1,
-154,14,Story,PP-1405 Pause instead of cancel and win-back,"As a subscriber thinking of leaving, I want to pause instead of cancel, so that I can come back easily.
+155,14,Story,PP-1405 Pause instead of cancel and win-back,"As a subscriber thinking of leaving, I want to pause instead of cancel, so that I can come back easily.
 
 Acceptance criteria:
 # Pause 1 to 3 months
 # Short exit survey
 # Win-back email after 45 days inactive with consent
 # Save rate tracked",Low,3,pointpilot,release-v1,
-155,15,Story,PP-1501 Prices in departure airport currency,"As a traveler, I want prices in my departure airport's currency, so that I understand the real cost.
+156,15,Story,PP-1504 West and Central African destinations,"As a diaspora traveler, I want to search cities like Ouagadougou, Bamako and Lome, so that PointPilot covers my trips home.
+
+Acceptance criteria:
+# About 30 more African airports
+# Accent-tolerant city search
+# Connection-only airports never shown as nonstop
+# Partner airlines serving Africa included",High,3,pointpilot,release-alpha,prototype
+157,15,Story,PP-1505 Airline badges and trip visuals,"As a traveler, I want to recognize airlines and compare prices at a glance, so that choosing is quick.
+
+Acceptance criteria:
+# Airline code badges in brand colors; licensed logos from Duffel when available
+# Route arc with distance
+# Points vs cash comparison bars
+# Price source label: sample, cached or live",High,3,pointpilot,release-alpha,prototype
+158,15,Story,PP-1501 Prices in departure airport currency,"As a traveler, I want prices in my departure airport's currency, so that I understand the real cost.
 
 Acceptance criteria:
 # Currency from the departure airport
 # Switcher in the header
 # Daily exchange rates with source shown
 # Subscriptions billed in local currency where supported",High,3,pointpilot,release-alpha,prototype
-156,15,Story,PP-1502 Europe departures,"As a traveler in Europe, I want to search departures from EU and UK airports with my local programs, so that PointPilot works for me.
+159,15,Story,PP-1502 Europe departures,"As a traveler in Europe, I want to search departures from EU and UK airports with my local programs, so that PointPilot works for me.
 
 Acceptance criteria:
 # EU and UK origins enabled
@@ -405,7 +427,7 @@ Acceptance criteria:
 # Fare, taxes and charges breakdown per Regulation 1008/2008
 # VAT via Stripe Tax
 # EU and UK representatives in privacy policy",Medium,8,pointpilot,release-beta,
-157,15,Story,PP-1503 Asia departures,"As a traveler in Asia, I want to search departures from Asian airports, so that I get the same answers.
+160,15,Story,PP-1503 Asia departures,"As a traveler in Asia, I want to search departures from Asian airports, so that I get the same answers.
 
 Acceptance criteria:
 # Japan, Singapore, South Korea, India and Hong Kong origins
@@ -413,3 +435,18 @@ Acceptance criteria:
 # Separate consents for South Korea
 # GST and JCT collected
 # Japanese privacy notice",Low,8,pointpilot,release-v1,
+161,16,Story,PP-1601 Abuse and AI cost protection,"As the product team, we want bots and floods blocked, so that AI and data costs can't spike.
+
+Acceptance criteria:
+# Same-origin check on all API routes
+# Per-IP rate limits per minute and per day
+# Daily AI call cap with rule-based fallback
+# Answer cache for repeated questions
+# Spend limit set in the Anthropic console",High,3,pointpilot,release-alpha,prototype
+162,16,Story,PP-1602 Ask PointPilot assistant (AI agent),"As a traveler, I want to ask open questions like where 120k Amex points can take two of us in May, so that I find trips I didn't think to search.
+
+Acceptance criteria:
+# Agent uses only PointPilot tools: search, calendar, transfer table
+# Never books or logs in for the user
+# Labelled as AI with sources and data age (EU AI Act transparency)
+# Bot check, per-user daily question limit and token budget per conversation",Medium,8,pointpilot,release-beta,
