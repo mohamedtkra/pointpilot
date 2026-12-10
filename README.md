@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PointPilot
 
-## Getting Started
+**Points or cash? Know in seconds.** PointPilot compares award seats across airline loyalty programs with cash fares, tells you the cheapest way to pay for a specific flight, and walks you through booking it step by step.
 
-First, run the development server:
+> **Status: prototype.** It runs on realistic sample data until data-provider keys are added. Departures from the US and Canada.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<p>
+  <img src="docs/screenshots/home-desktop.png" alt="PointPilot search page on desktop" width="62%">
+  <img src="docs/screenshots/results-mobile.png" alt="Results with a points-vs-cash verdict on mobile" width="28%">
+</p>
+
+## What it does
+
+- **Points vs cash, side by side.** Every option shows the all-in price (points + taxes + carrier surcharges, or the total cash fare) in the departure airport's currency.
+- **One clear verdict.** "Use points" or "pay cash", based on cents-per-point value against a baseline per program, plus which bank points to transfer to which airline program.
+- **Your real balances, no logins.** Enter balances as an exact number or a range. They stay in your browser; PointPilot never asks for bank or airline credentials.
+- **Booking guide with a safety check.** A five-step checklist that re-checks the seat live before you transfer points, because transfers usually can't be undone.
+- **Describe your trip in plain words.** "2 of us from Toronto to Tokyo in April, business" fills in the form.
+- **Price history from day one.** Every price seen is saved as an anonymous snapshot, ready for the "book now or wait" model.
+
+## How it works
+
+```
+Browser (Next.js, Tailwind)  ──►  /api/search  ──►  Award provider  (seats.aero │ sample)
+   wallet in localStorage              │        ──►  Cash provider   (Duffel     │ sample)
+                                       │
+                                       ├─ Ranking engine (code): all-in cost, cents per point, transfer paths, verdict
+                                       ├─ Claude Haiku: reads the trip text, writes a 2-sentence explanation
+                                       └─ Postgres: anonymous price snapshots (optional)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Code does the ranking and the math; the AI only reads requests and writes explanations. That keeps the AI cost under $0.001 per answer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Requires Node 20+.
 
-## Learn More
+```bash
+npm install
+cp .env.example .env.local   # every key is optional
+npm run dev                  # http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Used for | Without it |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Reading trip descriptions, writing explanations | Rule-based parser and template explanations |
+| `SEATS_AERO_API_KEY` | Live award availability | Sample award data |
+| `DUFFEL_API_KEY` | Live cash fares | Sample cash fares |
+| `DATABASE_URL` | Price snapshots (run `db/schema.sql` once) | Snapshots skipped |
+| `NEXT_PUBLIC_POSTHOG_KEY` | Product analytics (EU region, opt-out, GPC honored) | No tracking |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm test` | Unit tests (ranking engine, provider parsers, trip parser) |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build |
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  app/              pages (search, results, wallet, how we rank, privacy) and API routes
+  components/       UI: trip search, option cards, booking guide, wallet editor
+  lib/
+    engine/rank.ts  ranking, cents per point, transfer paths, verdict
+    providers/      award and cash data adapters behind one interface
+    data/           airports, loyalty programs, transfer partners
+    ai.ts           Claude calls with rule-based fallbacks
+docs/backlog/       product backlog and Jira import (CSV)
+db/schema.sql       price snapshot table
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+1. **Prototype (now):** search, verdict, booking guide, wallet, sample data.
+2. **MVP:** accounts, watchlist with daily alerts, "book now or wait" from price history.
+3. **Next:** payments, passkeys, Explore deals map, departures from Europe and Asia.
+
+The full backlog (15 epics, 58 stories) is in [`docs/backlog/jira_backlog.csv`](docs/backlog/jira_backlog.csv).
+
+## Disclaimer
+
+PointPilot is a prototype and is not affiliated with any airline, bank or loyalty program. Prices, award availability and transfer ratios are estimates; always confirm on the program's site before transferring points.
