@@ -2,6 +2,8 @@
 
 **Points or cash? Know in seconds.** PointPilot compares award seats across airline loyalty programs with cash fares, tells you the cheapest way to pay for a specific flight, and walks you through booking it step by step.
 
+**Live demo: [pointpilot-chi.vercel.app](https://pointpilot-chi.vercel.app)**
+
 > **Status: prototype.** It runs on realistic sample data until data-provider keys are added. Departures from the US and Canada.
 
 <p>
