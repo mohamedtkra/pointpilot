@@ -136,7 +136,7 @@ export async function askAgent(input: { question: string; balances: Balance[]; h
     "- You never book flights, transfer points or log in anywhere. Tell the user to use the booking guide on the results page.",
     "- Prices are estimates and can change; say so briefly when you quote them.",
     "- Only answer questions about flights, points, miles and travel payments. Politely decline anything else in one sentence.",
-    "- Reply in at most 120 words, plain language, no tables.",
+    "- Reply in at most 120 words, in plain text: no Markdown, no asterisks, no tables.",
   ].join("\n");
 
   const client = new Anthropic();
@@ -153,7 +153,12 @@ export async function askAgent(input: { question: string; balances: Balance[]; h
   if (final.stop_reason === "refusal") {
     return { answer: "Sorry, I can't help with that. Ask me about flights, points or miles.", toolsUsed, sampleData };
   }
-  const answer = final.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n").trim();
+  // The page shows plain text, so strip any Markdown emphasis or headings the model adds anyway.
+  const answer = final.content
+    .flatMap((b) => (b.type === "text" ? [b.text] : []))
+    .join("\n")
+    .replace(/\*\*|__|^#+\s*/gm, "")
+    .trim();
   return {
     answer: answer || "I couldn't finish that within my limits. Try a more specific question, like a route and a month.",
     toolsUsed,
