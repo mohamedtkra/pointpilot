@@ -82,6 +82,24 @@ docs/backlog/       product backlog and Jira import (CSV)
 db/schema.sql       price snapshot table
 ```
 
+## Product documents
+
+The product-management work behind PointPilot, from research to backlog:
+
+| Document | What's inside |
+| --- | --- |
+| [Market and competitor research](docs/research.md) | Market size, segments and personas, traveler pain points, 12 competitors, data feasibility, SWOT and positioning map |
+| [PRD (MVP)](docs/prd.md) | Objectives and success metrics, value propositions, features, guided questions, passkeys and recovery, price insights (ML), analytics and privacy-safe tracking, US/Canada/EU/Asia regulations, release plan, growth and retention |
+| [Backlog with BDD scenarios](docs/backlog.md) | 15 epics with user stories, acceptance criteria, story points and Gherkin scenarios |
+| [Jira import](docs/backlog/jira_backlog.csv) | The latest backlog (16 epics, 63 stories) ready for Jira CSV import |
+
+Pricing, revenue and cost figures are kept private in this public version.
+
+<p>
+  <img src="docs/images/user-flow.png" alt="MVP user flow" width="48%">
+  <img src="docs/images/positioning-map.png" alt="Competitor positioning map" width="48%">
+</p>
+
 ## Roadmap
 
 1. **Prototype (now):** search, verdict, booking guide, wallet, sample data.
