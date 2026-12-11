@@ -7,7 +7,7 @@ const SECTIONS = [
   ["Your points", "Balances you enter stay in your browser's storage. They are sent with a search only to rank results, and are not stored on our servers."],
   ["Searches", "We save anonymous price snapshots (route, date, cabin, price) to learn price patterns. They contain no personal data."],
   ["Analytics", "We use PostHog, hosted in the EU, to see which steps work. IP addresses are discarded, form inputs are masked, and events never contain names, emails or exact balances. You can opt out at any time, and we honor Global Privacy Control."],
-  ["AI", "Your trip description is sent to Anthropic's Claude to read it and write a short explanation of the results."],
+  ["AI", "Your trip description is sent to Anthropic's Claude to read it and write a short explanation of the results. Questions you ask the AI assistant, with your points balances, are sent to Anthropic to answer them. We don't send question text to our analytics, and the assistant can't book, transfer points or log in anywhere."],
   ["Your choices", "Clear your browser storage to delete your wallet. To opt out of analytics, use the notice or turn on Global Privacy Control in your browser."],
 ];
 

@@ -4,7 +4,7 @@ import { findAirport, isEnabledOrigin } from "@/lib/data/airports";
 import { rankOptions } from "@/lib/engine/rank";
 import { getProviders } from "@/lib/providers";
 import { saveSnapshots } from "@/lib/snapshots";
-import type { Answer, AwardResult, CashResult } from "@/lib/types";
+import type { Answer, AwardResult, Balance, CashResult, TripRequest } from "@/lib/types";
 
 const iata = z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/);
 
@@ -35,9 +35,8 @@ function shiftDate(date: string, days: number): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10);
 }
 
-export async function runSearch(body: z.infer<typeof SearchBodySchema>): Promise<Answer> {
-  const started = Date.now();
-  const { trip, balances } = body;
+/** Search and rank without any AI call. Used by the search API and by the agent's tools. */
+export async function searchCore(trip: TripRequest, balances: Balance[]) {
   if (trip.origin === trip.destination) throw new Error("Origin and destination must be different");
 
   const currency = findAirport(trip.origin)?.currency ?? "USD";
@@ -62,10 +61,15 @@ export async function runSearch(body: z.infer<typeof SearchBodySchema>): Promise
   if (cashResult.status === "rejected") console.error("cash search failed", cashResult.reason);
 
   const { options, verdict } = rankOptions({ trip, awards, cash, balances, currency });
-  const [explanation] = await Promise.all([
-    explainAnswer(trip, verdict, options, currency),
-    saveSnapshots(trip, awards, cash, `${providers.award.name}+${providers.cash.name}`),
-  ]);
+  await saveSnapshots(trip, awards, cash, `${providers.award.name}+${providers.cash.name}`);
+  return { options, verdict, currency, sampleData: providers.sampleData };
+}
+
+export async function runSearch(body: z.infer<typeof SearchBodySchema>): Promise<Answer> {
+  const started = Date.now();
+  const { trip, balances } = body;
+  const { options, verdict, currency, sampleData } = await searchCore(trip, balances);
+  const explanation = await explainAnswer(trip, verdict, options, currency);
 
   return {
     trip,
@@ -73,7 +77,7 @@ export async function runSearch(body: z.infer<typeof SearchBodySchema>): Promise
     options,
     verdict,
     explanation,
-    sampleData: providers.sampleData,
+    sampleData,
     generatedAt: new Date().toISOString(),
     latencyMs: Date.now() - started,
   };

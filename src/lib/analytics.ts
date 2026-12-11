@@ -17,7 +17,10 @@ export type EventName =
   | "safety_check_passed"
   | "safety_check_failed"
   | "trip_booked"
-  | "cash_fare_clicked";
+  | "cash_fare_clicked"
+  | "agent_asked"
+  | "agent_answered"
+  | "agent_limited";
 
 const OPT_OUT_KEY = "pp.analytics.optout";
 // posthog-js is loaded on demand, only when analytics is configured, to keep pages light.

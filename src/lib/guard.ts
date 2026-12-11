@@ -8,13 +8,15 @@ import { NextResponse } from "next/server";
  *   Anthropic console and the data providers' own quotas.
  */
 
-type Bucket = "search" | "calendar" | "parse" | "recheck";
+type Bucket = "search" | "calendar" | "parse" | "recheck" | "agent";
 
 const LIMITS: Record<Bucket, { perMinute: number; perDay: number }> = {
   search: { perMinute: 15, perDay: 300 },
   calendar: { perMinute: 8, perDay: 150 },
   parse: { perMinute: 8, perDay: 60 },
   recheck: { perMinute: 10, perDay: 100 },
+  // The AI agent is the most expensive feature, so it gets the strictest limits.
+  agent: { perMinute: 2, perDay: 5 },
 };
 
 const hits = new Map<string, number[]>();
@@ -88,5 +90,19 @@ export function takeAiBudget(now = new Date()): boolean {
   const limit = Number(process.env.AI_DAILY_LIMIT) || 1500;
   if (aiCalls.count >= limit) return false;
   aiCalls.count++;
+  return true;
+}
+
+/** Site-wide daily cap on agent questions per server instance (AGENT_DAILY_LIMIT, default 50). */
+const agentCalls = { day: "", count: 0 };
+export function takeAgentBudget(now = new Date()): boolean {
+  const day = now.toISOString().slice(0, 10);
+  if (agentCalls.day !== day) {
+    agentCalls.day = day;
+    agentCalls.count = 0;
+  }
+  const limit = Number(process.env.AGENT_DAILY_LIMIT) || 50;
+  if (agentCalls.count >= limit) return false;
+  agentCalls.count++;
   return true;
 }

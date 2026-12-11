@@ -20,6 +20,7 @@
 - **Price calendar.** The cheapest days of your travel month in points or cash, the best week to go, and cheaper dates than the one you picked.
 - **Global destinations, including West and Central Africa.** Ouagadougou, Bamako, Lomé, Douala, Kinshasa and more, with realistic connections.
 - **Describe your trip in plain words.** "2 of us from Toronto to Tokyo in April, business" fills in the form.
+- **Ask PointPilot (AI assistant).** Ask open questions like "Where can 2 of us fly in business in May with my points?". A small read-only agent answers using only PointPilot's own search, calendar and transfer data. It never books or logs in, and it runs under strict limits: 280-character questions, 5 a day per visitor, 50 a day site-wide, at most 3 tool calls and 700 output tokens per answer, and an optional Cloudflare Turnstile human check.
 - **Protected against bots and cost spikes.** Same-origin checks, per-IP rate limits, a daily AI budget with rule-based fallbacks, and cached answers.
 - **Price history from day one.** Every price seen is saved as an anonymous snapshot, ready for the "book now or wait" model.
 
@@ -53,6 +54,8 @@ npm run dev                  # http://localhost:3000
 | `DUFFEL_API_KEY` | Live cash fares | Sample cash fares |
 | `DATABASE_URL` | Price snapshots (run `db/schema.sql` once) | Snapshots skipped |
 | `NEXT_PUBLIC_POSTHOG_KEY` | Product analytics (EU region, opt-out, GPC honored) | No tracking |
+| `AGENT_DAILY_LIMIT` | Site-wide daily cap on assistant questions (default 50) | 50 |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile human check on the assistant | Honeypot and rate limits only |
 
 ## Scripts
 

@@ -449,4 +449,4 @@ Acceptance criteria:
 # Agent uses only PointPilot tools: search, calendar, transfer table
 # Never books or logs in for the user
 # Labelled as AI with sources and data age (EU AI Act transparency)
-# Bot check, per-user daily question limit and token budget per conversation",Medium,8,pointpilot,release-beta,
+# Bot check, per-user daily question limit and token budget per conversation",Medium,8,pointpilot,release-beta,prototype

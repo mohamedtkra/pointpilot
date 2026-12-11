@@ -9,6 +9,7 @@ import { hasGpc, initAnalytics, isOptedOut, setOptOut } from "@/lib/analytics";
 
 const NAV = [
   { href: "/", label: "Search" },
+  { href: "/ask", label: "Ask AI" },
   { href: "/wallet", label: "My points" },
   { href: "/how-we-rank", label: "How it works" },
 ];
